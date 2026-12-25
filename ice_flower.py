@@ -1970,6 +1970,7 @@ def main():
     ap.add_argument("--snap", help="save PNGs at these seconds and exit, e.g. 0,2.3,9.3")
     ap.add_argument("--out", default="snaps", help="output folder for --snap")
     ap.add_argument("--video", help="save as 60 fps mp4 (needs ffmpeg)")
+    ap.add_argument("--no-music", action="store_true", help="run the live preview without music")
     args = ap.parse_args()
 
     t0 = time.perf_counter()
@@ -2004,6 +2005,14 @@ def main():
         return
 
     pygame.init()
+    if not args.no_music:
+        music_path = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                  "The 1975 - About You (Official).mp3")
+        try:
+            pygame.mixer.music.load(music_path)
+            pygame.mixer.music.play(loops=-1)
+        except pygame.error as exc:
+            print(f"could not play music: {exc}")
     scale = args.scale or min(1.0, (pygame.display.Info().current_h - 120) / H)
     win = pygame.display.set_mode((int(W * scale), int(H * scale)))
     pygame.display.set_caption("ice flower")
@@ -2012,9 +2021,12 @@ def main():
     while True:
         for e in pygame.event.get():
             if e.type == pygame.QUIT or (e.type == pygame.KEYDOWN and e.key == pygame.K_ESCAPE):
+                pygame.mixer.music.stop()
                 return
             if e.type == pygame.KEYDOWN and e.key == pygame.K_SPACE:
                 start = time.perf_counter()
+                if not args.no_music:
+                    pygame.mixer.music.play(loops=-1)
         im = sc.render((time.perf_counter() - start) % T_END)
         surf = pygame.image.frombuffer(im.tobytes(), (W, H), "RGB")
         win.blit(pygame.transform.smoothscale(surf, win.get_size()), (0, 0))

@@ -13,14 +13,15 @@ of light. The grains of the first one fly back up and become the crystal again.
 
 ```
 pip install -r requirements.txt
-python ice_flower.py                          # live preview, space restarts, esc quits
+python ice_flower.py                          # live preview with music, space restarts, esc quits
+python ice_flower.py --no-music               # live preview without music
 python ice_flower.py --snap 0,2.3,9.3         # save frames as PNG to ./snaps
 python ice_flower.py --video ice_flower.mp4   # render the full 16.4 s loop (needs ffmpeg)
 ```
 
 Needs a GPU with OpenGL 4.3, so it won't run on macOS. Only tested on Windows with an NVIDIA
-card. The music and the scrolling code in the Instagram version aren't part of this, and the
-picture is framed a bit closer because of that.
+card. The scrolling code in the Instagram version isn't part of this, and the picture is framed
+a bit closer because of that.
 
 ## How it works
 
